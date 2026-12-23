@@ -1,8 +1,8 @@
-FROM node:lts-alpine3.9 as dev
+FROM node:22-alpine AS dev
 
 WORKDIR /usr/src/app
 
-COPY package*.json .
+COPY package*.json ./
 
 RUN npm install && npm cache clean --force
 

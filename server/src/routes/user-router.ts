@@ -19,30 +19,20 @@ userRouter.get('/', async (req, res, next) => {
 userRouter.post('/', async (req, res, next) => {
   const { username } = req.body;
 
-  User.find({
-    username
-  }, (err, users) => {
-    if (err) { next(err); }
-
-    if (users.length > 0) {
+  try {
+    // String() keeps an object in the body from being used as a Mongo query
+    const existing = await User.findOne({ username: String(username) });
+    if (existing) {
       return next(new ResourceAlreadyExistsError);
     }
 
-    const user = new User({
-      username,
-    })
-
-    user.save()
-      .then(() => {
-        return res.status(201).json({
-          status: "Created"
-        })
-      })
-      .catch((err) => {
-        return next(err);
-      })
-  })
-
+    await new User({ username }).save();
+    return res.status(201).json({
+      status: "Created"
+    });
+  } catch (err) {
+    return next(err);
+  }
 })
 
 
