@@ -9,7 +9,7 @@ const connection = `mongodb://${DB_HOST}:${MONGO_PORT}/docker-node-mongo`;
 
 
 const connectDb = () => {
-  mongoose.connect(connection, { useNewUrlParser: true, useUnifiedTopology: true })
+  mongoose.connect(connection)
     .then(() => {
       console.log("DB connected");
     })
